@@ -24,6 +24,30 @@
           "value": "这个凸包在两个实参数组成的平面上逐级刻画正性，从 $k=2$ 一直到 $k=d$ 时的完全正性。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = d, equation (15) on p. 6 places T_d on the side joining Ψ₁ and Ψ₂. At k = 1, Corollary 2.3 uses P with β = −2/(d−1), below the smallest β in the four points of Conjecture 2.4. The guard 2 ≤ k excludes that distinct region.",
+        "correspondence": {
+          "conclusion": "The identity amplification preserves every positive semidefinite matrix exactly when the ordered pair of real parameters belongs to the stated convex hull.",
+          "correspondence": "Fin d indexes complex matrices and Fin k × Fin d indexes the tensor product basis. The matrix-unit sums are the blockwise amplified map and convexHull ℝ is evaluated in the real parameter plane.",
+          "definitions": "Equation (6) on p. 2 uses the normalized trace-to-identity map defined on p. 1 and the diagonal projection. Proposition 2.5 on p. 5 displays the identity amplification. Page 4 and equation (2) on p. 1 give the four parameter points.",
+          "hypotheses": "Natural dimensions have 2 ≤ k ≤ d, both coefficients are arbitrary reals, and the diagonal is taken in the standard basis.",
+          "reviewer": "site-review-M-VP4zH1l5T6rLZXMqxPWgLmd3Q6l_0JOnJG7NO4OiI",
+          "scope": "The recorded goal covers the full outstanding characterization for 2 ≤ k ≤ d. Page 5 gives sufficiency and Propositions 2.5, 2.6 and 2.8 give necessity in their respective cases. The transposition family and the Schwarz questions have separate scopes.",
+          "source_statement": "Bera, Bhattacharya and Chruściński, arXiv:2604.18600v1, §2.2, Conjecture 2.4 on printed and PDF p. 4, with its outstanding direction on p. 5 and open status in §4 on p. 12."
+        },
+        "dependencies": "The target defines the map and the matrix-unit amplification directly using Mathlib matrices, finite sums, positive semidefiniteness and real convex hull. The separate proof wrapper imports the pinned TrureTuring theorem.",
+        "domains": "The dimensions are natural, the coefficients and hull coordinates are real, and the map and amplification act on complex matrices of sizes d and kd.",
+        "evidence": {
+          "audit_sha256": "ed13e7ed90b2d624f8ed7698ad724b720151ea3deeb2ebaf353a6e451dec740b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "25e935b85eb4440e370d943b5f612f46ca6ea55a4ffa30163afb13a5659188c3"
+        },
+        "nonvacuity": "The guards allow d = k = 2 and all real coefficients. The hull point (0,0) gives the identity, whose amplification preserves all positive semidefinite inputs.",
+        "preparer": "site-publication-8b96e9a4c9cce868f3524a83f9cf11c0e273e0b9",
+        "reviewer": "site-review-M-VP4zH1l5T6rLZXMqxPWgLmd3Q6l_0JOnJG7NO4OiI",
+        "source_sha256": "c1f2ccd34b078b933007b4a85b42ec36b75c2d0e7a9a2a93d561e65a08c8fc44",
+        "target_digest": "db9bd4902cc685d9bd8af2ca5d0a38ef7fa2ec7aea8926a3df9876af6fc8af3c"
+      },
       "source": {
         "authors": [
           "Anindita Bera",
@@ -36,7 +60,7 @@
         "revision": "8b96e9a4c9cce868f3524a83f9cf11c0e273e0b9",
         "sha256": "c1f2ccd34b078b933007b4a85b42ec36b75c2d0e7a9a2a93d561e65a08c8fc44"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "db9bd4902cc685d9bd8af2ca5d0a38ef7fa2ec7aea8926a3df9876af6fc8af3c"
     }
   }
