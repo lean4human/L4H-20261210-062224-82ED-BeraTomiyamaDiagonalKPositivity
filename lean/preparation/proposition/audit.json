@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The end point k = d is included for d ≥ 2. The first guard excludes k = 1, whose distinct positive region is given by Corollary 2.3.",
+      "clause": "parameters-and-basis",
+      "conclusion": "For each admissible d, k, α and β the guarded target body states the equivalence of amplification positivity and hull membership.",
+      "definitions": "Fin d indexes the standard coordinate basis of ℂᵈ. The entry function X i i in Matrix.diagonal takes the diagonal in that basis.",
+      "dependencies": "The dimension inequalities and coefficient domains use the natural and real types. The standard coordinate basis is represented by the finite matrix indices.",
+      "hypotheses": "The Lean guards 2 ≤ k and k ≤ d are the two manuscript inequalities. Equation (6) permits all real α and β.",
+      "nonvacuity": "The dimensional guards allow d = k = 2, and the coefficient domain contains every real pair, including (0,0).",
+      "quantifiers": "The two dimensions are universally quantified naturals. For each pair meeting both inequalities the two real coefficients vary independently over all of ℝ.",
+      "scope_and_credit": "The archived reading in TrureTuring issue #13894 tracks the paper’s k > 1 question up to d. Bera, Bhattacharya and Chruściński posed the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At α = β = 0 the map is the identity. At β = 0 it reduces to the unperturbed Tomiyama family in equation (1).",
+      "clause": "diagonal-perturbed-map",
+      "conclusion": "The map outputs a complex matrix of the same dimension as the input. The coefficients and signs of the identity, trace-to-identity and diagonal contributions match equation (6).",
+      "definitions": "Equation (6) gives X scaled by 1−α−β, the ordinary trace times I_d scaled by α/d, and the diagonal matrix of X scaled by β. Division by d accounts for normalization.",
+      "dependencies": "Matrix.trace sums diagonal entries, scalar multiplication of 1 gives a scalar identity matrix, and Matrix.diagonal sets the off-diagonal entries to zero.",
+      "hypotheses": "The coefficients are real and act on complex matrices by scalar coercion. The dimension guards give d ≥ 2 and ensure the normalization denominator is positive.",
+      "nonvacuity": "At d = 2 the domain has both diagonal and off-diagonal matrix units, and the zero parameter pair acts as the identity on all inputs.",
+      "quantifiers": "At fixed d, α and β the definition tomiyamaDiagonalPhi acts on arbitrary complex d-by-d matrices. The amplification applies the definition to each matrix unit.",
+      "scope_and_credit": "The map and diagonal operation are in equation (6) and its following sentence on p. 2. The normalization convention appears with Theorem 1.1 on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula applies at k = d and to singular positive semidefinite inputs. The zero input is included and gives zero output by linearity.",
+      "clause": "positivity-of-amplification",
+      "conclusion": "The output tomiyamaDiagonalAmplification k d α β Y must satisfy Matrix.PosSemidef for every such input, which defines k-positivity.",
+      "definitions": "For fixed external indices p.1 and q.1, the two finite sums expand that d-by-d block in matrix units and apply the map to each unit. This is the left identity amplification.",
+      "dependencies": "Matrix.single supplies the standard matrix units, the two sums range over Fin d and Mathlib Matrix.PosSemidef gives the complex positive semidefinite condition.",
+      "hypotheses": "The premise is Y.PosSemidef. The outer quantifiers already fix the dimensions and parameters, and no additional rank condition is imposed.",
+      "nonvacuity": "The zero matrix and the identity matrix give positive semidefinite inputs of every admissible amplified dimension. At (0,0) they are preserved.",
+      "quantifiers": "For each admissible dimension and parameter pair the predicate quantifies over every complex matrix Y indexed by Fin k × Fin d on both axes.",
+      "scope_and_credit": "Proposition 2.5 on p. 5 displays the left identity tensor Φ acting on a rank-one positive semidefinite input. The target uses the defining property on all positive semidefinite inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hull includes its boundary. Equation (15) places T_d on the Ψ₁–Ψ₂ side at k = d. The positive point P of Corollary 2.3 lies below the four recorded points in its β coordinate.",
+      "clause": "four-point-convex-hull-equivalence",
+      "conclusion": "The Lean ↔ expresses necessity from amplification positivity to hull membership and sufficiency from hull membership to amplification positivity.",
+      "definitions": "The real convex hull uses (0,0), (0,d/(d−1)), (d/(d−1),−1/(d−1)) and (kd/(kd−1),0), the coordinates of Ψ₀, Ψ₁, Ψ₂ and T_k.",
+      "dependencies": "Mathlib convexHull ℝ acts on ℝ × ℝ. The denominators are real after the explicit casts, and the left side uses the independently defined matrix-unit amplification.",
+      "hypotheses": "The guards give d ≥ 2 and kd ≥ 4, so the real denominators d−1 and kd−1 are positive. Both signs of β and every admissible dimension pair are covered.",
+      "nonvacuity": "The point (0,0) is in the hull and corresponds to the identity, whose amplification preserves every positive semidefinite input.",
+      "quantifiers": "The biconditional is evaluated for every ordered real pair (α,β) at each pair of natural dimensions satisfying 2 ≤ k ≤ d.",
+      "scope_and_credit": "The three paper authors posed Conjecture 2.4. Page 5 gives sufficiency and Propositions 2.5, 2.6 and 2.8 handle special cases. The separate fixed TrureTuring theorem proves the full registered equivalence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "25e935b85eb4440e370d943b5f612f46ca6ea55a4ffa30163afb13a5659188c3",
+  "repository": "lean4human/L4H-20261210-062224-82ED-BeraTomiyamaDiagonalKPositivity",
+  "reviewer_operation": "site-review-M-VP4zH1l5T6rLZXMqxPWgLmd3Q6l_0JOnJG7NO4OiI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four anchored clauses cover the manuscript’s dimension and parameter ranges, standard-basis diagonal, normalized trace term, preservation of all positive semidefinite inputs by left identity amplification, and equivalent membership in the real convex hull. The fourth point is redundant at k = d by equation (15), which the same hull includes. The k = 1 remark concerns the distinct positive region in Corollary 2.3 and corresponds to the first dimension guard. The source’s partial results and the separate full-range Lean proof are credited at their documented coordinates.",
+  "source_digest": "c1f2ccd34b078b933007b4a85b42ec36b75c2d0e7a9a2a93d561e65a08c8fc44",
+  "target_id": "proposition"
+}

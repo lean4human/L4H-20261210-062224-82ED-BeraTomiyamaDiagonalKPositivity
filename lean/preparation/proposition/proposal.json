@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$d,k\\in\\mathbb{N}$ satisfy $2\\le k\\le d$. $\\alpha,\\beta\\in\\mathbb{R}$. The diagonal is taken in the standard basis of $\\mathbb{C}^d$.",
+      "id": "parameters-and-basis",
+      "lean_fragment": "  ∀ d k : ℕ, 2 ≤ k → k ≤ d → ∀ α β : ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\Delta(X)$ for the matrix obtained by keeping the diagonal of $X$ and zeroing its off-diagonal entries. For every $\\alpha,\\beta\\in\\mathbb{R}$, define $\\Phi_{\\alpha,\\beta}:M_d\\to M_d$ by\n\n$$\\Phi_{\\alpha,\\beta}(X)=(1-\\alpha-\\beta)X+\\frac{\\alpha}{d}\\operatorname{tr}(X)I_d+\\beta\\Delta(X).$$\n\nHere $I_d$ is the identity matrix, and $\\operatorname{tr}$ is the ordinary trace.",
+      "id": "diagonal-perturbed-map",
+      "lean_fragment": "noncomputable def tomiyamaDiagonalPhi (d : ℕ) (α β : ℝ)\n    (X : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  ((1 - α - β : ℝ) : ℂ) • X +\n    ((α / (d : ℝ) : ℝ) : ℂ) •\n      (Matrix.trace X • (1 : Matrix (Fin d) (Fin d) ℂ)) +\n    (β : ℂ) • Matrix.diagonal (fun i => X i i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A map is $k$-positive if $\\mathrm{id}_{M_k}\\otimes\\Phi_{\\alpha,\\beta}$ carries every positive semidefinite matrix in $M_k(\\mathbb{C})\\otimes M_d$ to a positive semidefinite matrix.",
+      "id": "positivity-of-amplification",
+      "lean_fragment": "noncomputable def tomiyamaDiagonalAmplification (k d : ℕ) (α β : ℝ)\n    (Y : Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ) :\n    Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ :=\n  fun p q => ∑ l : Fin d, ∑ m : Fin d,\n    tomiyamaDiagonalPhi d α β (Matrix.single l m 1) p.2 q.2 * Y (p.1, l) (q.1, m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\Phi_{\\alpha,\\beta}$ $k$-positive if and only if $(\\alpha,\\beta)$ lies in the following convex hull in $\\mathbb{R}^2$?\n\n$$\\operatorname{conv}\\left\\{(0,0),\\ \\left(0,\\frac{d}{d-1}\\right),\\ \\left(\\frac{d}{d-1},-\\frac{1}{d-1}\\right),\\ \\left(\\frac{kd}{kd-1},0\\right)\\right\\}.$$",
+      "id": "four-point-convex-hull-equivalence",
+      "lean_fragment": "    (∀ Y : Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ,\n      Y.PosSemidef → (tomiyamaDiagonalAmplification k d α β Y).PosSemidef) ↔\n    (α, β) ∈ convexHull ℝ\n      {(0, 0), (0, (d : ℝ) / ((d : ℝ) - 1)),\n        ((d : ℝ) / ((d : ℝ) - 1), -1 / ((d : ℝ) - 1)),\n        ((k : ℝ) * (d : ℝ) / ((k : ℝ) * (d : ℝ) - 1), 0)}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b96e9a4c9cce868f3524a83f9cf11c0e273e0b9",
+  "reading": {
+    "en": {
+      "contribution": "For every 2 ≤ k ≤ d the characterization computes the k-positive region as the convex hull of four explicit parameter points. At k = d it gives the completely positive triangle.",
+      "credit": "Anindita Bera, Bihalan Bhattacharya and Dariusz Chruściński posed Conjecture 2.4 in arXiv:2604.18600v1 and proved special cases. The fixed TrureTuring theorem proves the full equivalence for 2 ≤ k ≤ d.",
+      "motivation": "The two real coefficients give a geometric test for how much positivity a diagonal perturbation retains at each matrix amplification level.",
+      "statement": "Let $d,k\\in\\mathbb{N}$ with $2\\le k\\le d$, and let $M_d=M_d(\\mathbb{C})$. Write $\\Delta(X)$ for the matrix obtained by keeping the diagonal of $X$ and zeroing its off-diagonal entries. For every $\\alpha,\\beta\\in\\mathbb{R}$, define $\\Phi_{\\alpha,\\beta}:M_d\\to M_d$ by\n\n$$\\Phi_{\\alpha,\\beta}(X)=(1-\\alpha-\\beta)X+\\frac{\\alpha}{d}\\operatorname{tr}(X)I_d+\\beta\\Delta(X).$$\n\nHere $I_d$ is the identity matrix, and $\\operatorname{tr}$ is the ordinary trace. A map is $k$-positive if $\\mathrm{id}_{M_k}\\otimes\\Phi_{\\alpha,\\beta}$ carries every positive semidefinite matrix in $M_k(\\mathbb{C})\\otimes M_d$ to a positive semidefinite matrix. Is $\\Phi_{\\alpha,\\beta}$ $k$-positive if and only if $(\\alpha,\\beta)$ lies in the following convex hull in $\\mathbb{R}^2$?\n\n$$\\operatorname{conv}\\left\\{(0,0),\\ \\left(0,\\frac{d}{d-1}\\right),\\ \\left(\\frac{d}{d-1},-\\frac{1}{d-1}\\right),\\ \\left(\\frac{kd}{kd-1},0\\right)\\right\\}.$$\n\nAt $k=d$ the hull is a triangle. At $k=1$ the paper gives a different positive region in Corollary 2.3.",
+      "title": "Bera–Bhattacharya–Chruściński’s Conjecture 2.4 on diagonal-perturbed Tomiyama maps"
+    },
+    "zh": {
+      "contribution": "对每个满足 2 ≤ k ≤ d 的 k，四个显式参数点的凸包给出 k-正性的充要条件。k = d 时得到完全正性区域的三角形。",
+      "credit": "Anindita Bera、Bihalan Bhattacharya 和 Dariusz Chruściński 在 arXiv:2604.18600v1 提出猜想 2.4 并证明若干情形。固定版本的 TrureTuring 定理证明 2 ≤ k ≤ d 范围内的完整等价。",
+      "motivation": "两个实参数组成的平面可以直观刻画对角扰动在各阶矩阵放大下保持半正定性的区域。",
+      "statement": "设 $d,k\\in\\mathbb{N}$ 且 $2\\le k\\le d$，记 $M_d=M_d(\\mathbb{C})$。用 $\\Delta(X)$ 表示保留 $X$ 的对角元并将其余元素置零得到的矩阵。对任意 $\\alpha,\\beta\\in\\mathbb{R}$，定义 $\\Phi_{\\alpha,\\beta}:M_d\\to M_d$ 为\n\n$$\\Phi_{\\alpha,\\beta}(X)=(1-\\alpha-\\beta)X+\\frac{\\alpha}{d}\\operatorname{tr}(X)I_d+\\beta\\Delta(X).$$\n\n其中 $I_d$ 是单位矩阵，$\\operatorname{tr}$ 是通常的迹。若 $\\mathrm{id}_{M_k}\\otimes\\Phi_{\\alpha,\\beta}$ 将 $M_k(\\mathbb{C})\\otimes M_d$ 中的每个半正定矩阵都映为半正定矩阵，就称 $\\Phi_{\\alpha,\\beta}$ 为 $k$-正映射。$\\Phi_{\\alpha,\\beta}$ 是 $k$-正映射的充要条件是否为参数 $(\\alpha,\\beta)$ 属于 $\\mathbb{R}^2$ 中如下凸包？\n\n$$\\operatorname{conv}\\left\\{(0,0),\\ \\left(0,\\frac{d}{d-1}\\right),\\ \\left(\\frac{d}{d-1},-\\frac{1}{d-1}\\right),\\ \\left(\\frac{kd}{kd-1},0\\right)\\right\\}.$$\n\n当 $k=d$ 时，这个凸包是三角形。$k=1$ 时的正性区域见原文推论 2.3，其凸包不同。",
+      "title": "Bera–Bhattacharya–Chruściński 关于对角扰动 Tomiyama 映射 k-正性区域的猜想 2.4"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062224-82ED-BeraTomiyamaDiagonalKPositivity",
+  "review_scope": {
+    "boundary_cases": "At k = d, equation (15) on p. 6 places T_d on the side joining Ψ₁ and Ψ₂. At k = 1, Corollary 2.3 uses P with β = −2/(d−1), below the smallest β in the four points of Conjecture 2.4. The guard 2 ≤ k excludes that distinct region.",
+    "correspondence": {
+      "conclusion": "The identity amplification preserves every positive semidefinite matrix exactly when the ordered pair of real parameters belongs to the stated convex hull.",
+      "correspondence": "Fin d indexes complex matrices and Fin k × Fin d indexes the tensor product basis. The matrix-unit sums are the blockwise amplified map and convexHull ℝ is evaluated in the real parameter plane.",
+      "definitions": "Equation (6) on p. 2 uses the normalized trace-to-identity map defined on p. 1 and the diagonal projection. Proposition 2.5 on p. 5 displays the identity amplification. Page 4 and equation (2) on p. 1 give the four parameter points.",
+      "hypotheses": "Natural dimensions have 2 ≤ k ≤ d, both coefficients are arbitrary reals, and the diagonal is taken in the standard basis.",
+      "reviewer": "site-review-M-VP4zH1l5T6rLZXMqxPWgLmd3Q6l_0JOnJG7NO4OiI",
+      "scope": "The recorded goal covers the full outstanding characterization for 2 ≤ k ≤ d. Page 5 gives sufficiency and Propositions 2.5, 2.6 and 2.8 give necessity in their respective cases. The transposition family and the Schwarz questions have separate scopes.",
+      "source_statement": "Bera, Bhattacharya and Chruściński, arXiv:2604.18600v1, §2.2, Conjecture 2.4 on printed and PDF p. 4, with its outstanding direction on p. 5 and open status in §4 on p. 12."
+    },
+    "dependencies": "The target defines the map and the matrix-unit amplification directly using Mathlib matrices, finite sums, positive semidefiniteness and real convex hull. The separate proof wrapper imports the pinned TrureTuring theorem.",
+    "domains": "The dimensions are natural, the coefficients and hull coordinates are real, and the map and amplification act on complex matrices of sizes d and kd.",
+    "nonvacuity": "The guards allow d = k = 2 and all real coefficients. The hull point (0,0) gives the identity, whose amplification preserves all positive semidefinite inputs.",
+    "preparer": "site-publication-8b96e9a4c9cce868f3524a83f9cf11c0e273e0b9",
+    "reviewer": "site-review-M-VP4zH1l5T6rLZXMqxPWgLmd3Q6l_0JOnJG7NO4OiI",
+    "source_sha256": "c1f2ccd34b078b933007b4a85b42ec36b75c2d0e7a9a2a93d561e65a08c8fc44",
+    "target_digest": "db9bd4902cc685d9bd8af2ca5d0a38ef7fa2ec7aea8926a3df9876af6fc8af3c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anindita Bera",
+      "Bihalan Bhattacharya",
+      "Dariusz Chruściński"
+    ],
+    "locator": "§2.2, Conjecture 2.4, printed and PDF p. 4. The first three vertices are defined on p. 4, the map and the fourth vertex by Eq. (6) on p. 2 and Eq. (2) on p. 1, respectively. The amplification is explicit in the proof of Proposition 2.5 on p. 5.",
+    "path": "README.md",
+    "prior_credit": "Bera, Bhattacharya and Chruściński stated Conjecture 2.4. Their Propositions 2.5, 2.6 and 2.8 establish the result on the nonpositive beta side, when k divides d, and when k = d − 1, respectively, in the range of this entry. The cited TrureTuring result proves the equivalence for all 2 ≤ k ≤ d and all real parameters.",
+    "revision": "8b96e9a4c9cce868f3524a83f9cf11c0e273e0b9",
+    "sha256": "c1f2ccd34b078b933007b4a85b42ec36b75c2d0e7a9a2a93d561e65a08c8fc44"
+  },
+  "source_digest": "c1f2ccd34b078b933007b4a85b42ec36b75c2d0e7a9a2a93d561e65a08c8fc44",
+  "sources": {
+    "README.md": {
+      "sha256": "c1f2ccd34b078b933007b4a85b42ec36b75c2d0e7a9a2a93d561e65a08c8fc44"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\n/-- The diagonal perturbation of the Tomiyama map on complex matrices. -/\nnoncomputable def tomiyamaDiagonalPhi (d : ℕ) (α β : ℝ)\n    (X : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  ((1 - α - β : ℝ) : ℂ) • X +\n    ((α / (d : ℝ) : ℝ) : ℂ) •\n      (Matrix.trace X • (1 : Matrix (Fin d) (Fin d) ℂ)) +\n    (β : ℂ) • Matrix.diagonal (fun i => X i i)\n\n/-- Apply the map to each block, summing over the matrix-unit basis. -/\nnoncomputable def tomiyamaDiagonalAmplification (k d : ℕ) (α β : ℝ)\n    (Y : Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ) :\n    Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ :=\n  fun p q => ∑ l : Fin d, ∑ m : Fin d,\n    tomiyamaDiagonalPhi d α β (Matrix.single l m 1) p.2 q.2 * Y (p.1, l) (q.1, m)\n\n/-- Bera, Bhattacharya and Chruściński, Conjecture 2.4 for 2 ≤ k ≤ d. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d k : ℕ, 2 ≤ k → k ≤ d → ∀ α β : ℝ,\n    (∀ Y : Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ,\n      Y.PosSemidef → (tomiyamaDiagonalAmplification k d α β Y).PosSemidef) ↔\n    (α, β) ∈ convexHull ℝ\n      {(0, 0), (0, (d : ℝ) / ((d : ℝ) - 1)),\n        ((d : ℝ) / ((d : ℝ) - 1), -1 / ((d : ℝ) - 1)),\n        ((k : ℝ) * (d : ℝ) / ((k : ℝ) * (d : ℝ) - 1), 0)}\n",
+    "state": "preparing",
+    "target_digest": "db9bd4902cc685d9bd8af2ca5d0a38ef7fa2ec7aea8926a3df9876af6fc8af3c"
+  },
+  "target_id": "proposition"
+}
